@@ -2,8 +2,9 @@ import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPip
 import { CategoriaService } from "../service/categoria.service";
 import { Categoria } from "../entities/categoria.entity";
 import { DeleteResult } from "typeorm";
+import { ApiTags } from "@nestjs/swagger";
 
-
+@ApiTags('Categoria')
 @Controller("/categorias")
 export class CategoriaController{
 

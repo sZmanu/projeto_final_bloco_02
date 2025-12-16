@@ -19,7 +19,7 @@ import { ProdutoModule } from './produto/produto.module';
     synchronize: true
   }), CategoriaModule, ProdutoModule
 ],
-  controllers: [],
+  controllers: [AppController],
   providers: [],
 })
 export class AppModule {}
