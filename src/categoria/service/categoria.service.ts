@@ -12,13 +12,20 @@ export class CategoriaService{
     ){}
 
 async findAll(): Promise<Categoria[]>{
-    return await this.categoriaRepository.find()
+    return await this.categoriaRepository.find({
+        relations: {
+            produto: true
+        }
+    })
 }
 
 async findById(id: number): Promise<Categoria>{
     let busca = await this.categoriaRepository.findOne({
         where: {
             id
+        },
+        relations: {
+            produto: true
         }
     })
 
@@ -32,6 +39,9 @@ async findByDescricao(descricao: string): Promise<Categoria[]>{
     let busca = await this.categoriaRepository.find({
         where: {
             descricao: ILike(`%${descricao}%`)
+        },
+        relations: {
+            produto: true
         }
     })
     if(!busca){
